@@ -1,0 +1,16 @@
+# Runs .fleet.json's verify_command on every pull request: syntax checks for
+# shell, Python and JavaScript, plus shellcheck errors (homelab-bx2f).
+name: verify
+on:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install shellcheck
+        run: command -v shellcheck || (apt-get update -qq && apt-get install -y -qq shellcheck) || (sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck)
+      - name: verify_command
+        run: sh -c "$(python3 -c 'import json; print(json.load(open(".fleet.json"))["verify_command"])')"

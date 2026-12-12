@@ -11,7 +11,7 @@ function remount_partition {
     OPTION=$2
 
     # if the partition is not already mounted with the option
-    if ! grep -q "[[:space:]]$PARTITION[[:space:]]" /proc/mounts | grep -q "$OPTION"; then
+    if ! grep -q "[[:space:]]${PARTITION}[[:space:]]" /proc/mounts | grep -q "$OPTION"; then
         sudo mount -o remount,$OPTION $PARTITION
         echo "Remounted $PARTITION with $OPTION"
     fi
@@ -23,8 +23,8 @@ function add_option_to_fstab {
     OPTION=$2
 
     # if the option is not already in /etc/fstab for the partition
-    if ! grep -q "^$PARTITION[[:space:]]" /etc/fstab | grep -q "$OPTION"; then
-        sudo sed -i "/^$PARTITION[[:space:]]/ s/defaults/defaults,$OPTION/" /etc/fstab
+    if ! grep -q "^${PARTITION}[[:space:]]" /etc/fstab | grep -q "$OPTION"; then
+        sudo sed -i "/^${PARTITION}[[:space:]]/ s/defaults/defaults,$OPTION/" /etc/fstab
         echo "Added $OPTION to /etc/fstab for $PARTITION"
     fi
 }
