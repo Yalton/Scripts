@@ -4,7 +4,7 @@
 FILESYSTEMS=("freevxfs" "jffs2" "hfs" "hfsplus" "squashfs" "udf" "vfat")
 
 # Disable unnecessary filesystems
-for fs in ${FILESYSTEMS[@]}; do
+for fs in "${FILESYSTEMS[@]}"; do
     MODPROBE_CONF_FILE="/etc/modprobe.d/$fs.conf"
     if [ ! -f $MODPROBE_CONF_FILE ] || ! grep -q "^install $fs /bin/true$" $MODPROBE_CONF_FILE; then
         echo "install $fs /bin/true" | sudo tee $MODPROBE_CONF_FILE

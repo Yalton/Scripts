@@ -12,7 +12,7 @@ function remount_partition {
 
     echo "Checking if $PARTITION needs remounting with $OPTION..."
     # if the partition is not already mounted with the option
-    if ! grep -q "[[:space:]]$PARTITION[[:space:]]" /proc/mounts | grep -q "$OPTION"; then
+    if ! grep -q "[[:space:]]${PARTITION}[[:space:]]" /proc/mounts | grep -q "$OPTION"; then
         sudo mount -o remount,$OPTION $PARTITION
         echo "Remounted $PARTITION with $OPTION"
     fi
@@ -25,8 +25,8 @@ function add_option_to_fstab {
 
     echo "Checking if $OPTION needs to be added to /etc/fstab for $PARTITION..."
     # if the option is not already in /etc/fstab for the partition
-    if ! grep -q "^$PARTITION[[:space:]]" /etc/fstab | grep -q "$OPTION"; then
-        sudo sed -i "/^$PARTITION[[:space:]]/ s/defaults/defaults,$OPTION/" /etc/fstab
+    if ! grep -q "^${PARTITION}[[:space:]]" /etc/fstab | grep -q "$OPTION"; then
+        sudo sed -i "/^${PARTITION}[[:space:]]/ s/defaults/defaults,$OPTION/" /etc/fstab
         echo "Added $OPTION to /etc/fstab for $PARTITION"
     fi
 }
@@ -49,7 +49,7 @@ FILESYSTEMS=("freevxfs" "jffs2" "hfs" "hfsplus" "squashfs" "udf" "vfat")
 
 echo "Disabling unnecessary filesystems..."
 # Disable unnecessary filesystems
-for fs in ${FILESYSTEMS[@]}; do
+for fs in "${FILESYSTEMS[@]}"; do
     MODPROBE_CONF_FILE="/etc/modprobe.d/$fs.conf"
     echo "Checking if $fs filesystem is disabled..."
     if [ ! -f $MODPROBE_CONF_FILE ] || ! grep -q "^install $fs /bin/true$" $MODPROBE_CONF_FILE; then

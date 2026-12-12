@@ -2,7 +2,7 @@
   "types": [
     "infrastructure"
   ],
-  "verify_command": "git status --short",
+  "verify_command": "set -e; for f in $(git ls-files '*.sh'); do bash -n \"$f\"; done; python3 -c 'import ast,sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]' $(git ls-files '*.py' ':!webCrawler/crawler.py'); for f in $(git ls-files '*.js' ':!Javascripts/image_Pixel_Randomizer/example_import.js'); do node --check \"$f\"; done; if command -v shellcheck >/dev/null; then shellcheck -S error $(git ls-files '*.sh'); else echo 'shellcheck not installed; skipped'; fi",
   "git_authority": {
     "commit": "agent",
     "push_branch": "agent",
