@@ -2,7 +2,7 @@
   "types": [
     "infrastructure"
   ],
-  "verify_command": "set -e; for f in $(git ls-files '*.sh'); do bash -n \"$f\"; done; python3 -c 'import ast,sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]' $(git ls-files '*.py' ':!webCrawler/crawler.py'); for f in $(git ls-files '*.js' ':!Javascripts/image_Pixel_Randomizer/example_import.js'); do node --check \"$f\"; done; if command -v shellcheck >/dev/null; then shellcheck -S error $(git ls-files '*.sh'); else echo 'shellcheck not installed; skipped'; fi",
+  "verify_command": "set -e; git rev-parse --git-dir >/dev/null 2>&1 || { echo 'verify_command needs a git checkout (it lists files with git ls-files)' >&2; exit 1; }; for f in $(git ls-files '*.sh'); do bash -n \"$f\"; done; python3 -c 'import ast,sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]' $(git ls-files '*.py' ':!webCrawler/crawler.py'); if command -v node >/dev/null; then for f in $(git ls-files '*.js' ':!Javascripts/image_Pixel_Randomizer/example_import.js'); do node --check \"$f\"; done; else echo 'node not installed; JavaScript check skipped'; fi; if command -v shellcheck >/dev/null; then shellcheck -S error $(git ls-files '*.sh'); else echo 'shellcheck not installed; skipped'; fi",
   "git_authority": {
     "commit": "agent",
     "push_branch": "agent",
